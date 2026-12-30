@@ -5,8 +5,22 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>{% block title %}{{ title or 'Career Platform' }}{% endblock %}</title>
     {% block meta %}{% endblock %}
+    <script>
+      // Pick one of three retro themes per browser session (kept while navigating, new on the next visit).
+      (function () {
+        var themes = ['pixel-trim', 'night-shift', 'warm-arcade'], key = 'site-theme', theme;
+        try { theme = sessionStorage.getItem(key); } catch (e) {}
+        if (themes.indexOf(theme) < 0) {
+          theme = themes[Math.floor(Math.random() * themes.length)];
+          try { sessionStorage.setItem(key, theme); } catch (e) {}
+        }
+        document.documentElement.setAttribute('data-theme', theme);
+      })();
+    </script>
     <link rel="preload" href="/static/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/static/css/site.css?v={{ css_version }}">
+    <link rel="stylesheet" href="/static/css/themes.css?v={{ themes_version }}">
     {% if ga_measurement_id %}<script defer src="/static/js/analytics.js?v={{ js_version }}" data-ga-id="{{ ga_measurement_id }}"></script>{% endif %}
   </head>
   <body>
@@ -27,7 +41,7 @@
     {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-      <p>Career Platform: built and self-hosted on AWS (EC2 + RDS). <a href="https://github.com/Zetian1212/career-platform">Source on GitHub</a> · <a href="/privacy">Privacy</a>{% if ga_measurement_id %} · <button type="button" class="link-button" id="consent-settings" hidden>Cookie settings</button>{% endif %}</p>
+      <p>© {{ today().year }} {{ profile.name if profile else 'Zetian Tao' }} · Built and self-hosted on AWS · <a href="/privacy">Privacy</a>{% if ga_measurement_id %} · <button type="button" class="link-button" id="consent-settings" hidden>Cookie settings</button>{% endif %}</p>
     </footer>
     {% if ga_measurement_id %}
     <section class="consent-banner" id="consent-banner" aria-label="Analytics consent" hidden>

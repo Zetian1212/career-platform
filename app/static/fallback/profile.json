@@ -1,11 +1,11 @@
 {
   "profile": {
     "name": "Zetian Tao",
-    "headline": "Student at Loyola Marymount University",
-    "summary": "A Bachelor of Business Administration student at Loyola Marymount University, majoring in Finance and Information Systems and Business Analytics, expected to graduate in May 2027.",
-    "location": "Los Angeles, California, United States",
+    "headline": "Finance and Information Systems student at Loyola Marymount University",
+    "summary": "Finance and Information Systems & Business Analytics student at Loyola Marymount University (expected May 2029), with internships in investment banking, equity research, regulatory compliance and operations strategy.",
+    "location": "Los Angeles, CA",
     "availability": null,
-    "bio": "I'm interested in both sides of a business: what the numbers say, and the systems that produce them. That's why I study Finance alongside Information Systems at LMU.\nMy internships run from IPO due diligence at Guotai Junan Securities and equity research at Tiger Brokers to demand forecasting at Jiaxing Xinchengda Fashion and regulatory compliance at Guardian Regulatory Consulting.\nI went to high school in Shanghai before moving to Los Angeles for college, and I built and run this website myself on AWS, with an EC2 server and a PostgreSQL database on RDS."
+    "bio": "I'm interested in both sides of a business: what the numbers say, and the systems that produce them. That's why I'm earning two degrees at LMU, in Finance and in Information Systems & Business Analytics.\nMy internships run from IPO due diligence at Guotai Junan Securities and equity research at Tiger Brokers to regulatory compliance at Guardian Regulatory Consulting and demand forecasting and expansion strategy at Jiaxing Xinchengda Fashion.\nAt LMU I'm an analyst with the Lion Cub Fund, where my team's Uber pitch won the stock pitch competition and a $5,000 investment from the LMU Endowment Fund. I went to high school in Shanghai before moving to Los Angeles for college."
   },
   "links": [
     {
@@ -20,7 +20,7 @@
     },
     {
       "label": "Email",
-      "url": "mailto:Zetian1212@gmail.com",
+      "url": "mailto:ztao@lion.lmu.edu",
       "category": "contact"
     }
   ],
@@ -34,6 +34,10 @@
       "category": "finance"
     },
     {
+      "name": "Valuation & financial statement analysis",
+      "category": "finance"
+    },
+    {
       "name": "Equity research",
       "category": "finance"
     },
@@ -42,49 +46,43 @@
       "category": "finance"
     },
     {
-      "name": "Excel",
+      "name": "Regulatory compliance (SFC)",
+      "category": "finance"
+    },
+    {
+      "name": "Excel (Microsoft Office Specialist)",
       "category": "tool"
     },
     {
-      "name": "Bloomberg",
+      "name": "PowerPoint",
       "category": "tool"
-    },
-    {
-      "name": "Python",
-      "category": "language"
-    },
-    {
-      "name": "pandas",
-      "category": "library"
     }
   ],
   "highlights": [
-    "Career Platform (in progress)",
-    "SEC EDGAR Data Pipeline & Earnings Analytics"
+    "Software Comps & Earnings Reaction Study"
   ],
   "education": [
     {
       "school": "Loyola Marymount University",
-      "degree": "Bachelor of Business Administration",
-      "field_of_study": "Finance; Information Systems and Business Analytics",
-      "start_date": "2022-08",
-      "end_date": "2027-05",
-      "honors": "GPA 3.63 / 4.00. Activities: Secretary, Students and Scholars Association; International Business Society; Lion Investing Society; Finance Society"
+      "degree": "B.B.A. in Finance and B.B.A. in Information Systems & Business Analytics",
+      "field_of_study": "Finance; Information Systems & Business Analytics",
+      "start_date": null,
+      "end_date": "2029-05",
+      "honors": "GPA 3.7/4.0 \u00b7 GRE 334/340 (Q170, V164) \u00b7 Coursework: Valuation & Financial Statement Analysis, Portfolio Management"
     },
     {
-      "school": "Shanghai American School",
-      "degree": "High school",
+      "school": "University of California, San Diego",
+      "degree": "Concurrent enrollment",
       "field_of_study": null,
-      "start_date": "2017-08",
-      "end_date": "2022-06",
-      "honors": null
+      "start_date": "2026-09",
+      "end_date": "2026-12",
+      "honors": "Multivariable Calculus, Linear Algebra, Probability & Statistics for Deep Learning"
     }
   ],
-  "generated_at": "2026-10-26T23:12:02.875194+00:00",
+  "generated_at": "2026-12-30T00:00:00+00:00",
   "interests": [
-    "Swimming.",
-    "Watching NBA basketball.",
-    "Playing social deduction games.",
-    "Trying new restaurants."
+    "Swimming: 9th place at Junior Nationals.",
+    "NBA basketball (Lakers).",
+    "Social deduction games, especially Avalon."
   ]
 }

@@ -1,5 +1,5 @@
 {% extends 'base.html' %}
-{% from 'public/_macros.html' import skill_tiles, majors, site_diagram, date_range %}
+{% from 'public/_macros.html' import skill_tiles, majors, date_range %}
 {% block title %}{{ profile.name }}{% if profile.headline %} · {{ profile.headline }}{% endif %}{% endblock %}
 {% block meta %}<meta name="description" content="{{ profile.summary }}">
     <meta property="og:title" content="{{ profile.name }}">
@@ -8,6 +8,7 @@
 {% block content %}
 {% set edu = education[0] if education else None %}
 {% set email = email_link(links) %}
+{% set work, leadership = split_experience(experience) %}
 <section class="tile tile-intro" aria-labelledby="profile-name">
   <div>
     <h1 id="profile-name">Hi, I'm {{ profile.name.split()[0] }}.</h1>
@@ -26,15 +27,10 @@
   </div>
 </section>
 
-<section class="tile tile-side tile-dark" aria-labelledby="status-title">
-  <h2 id="status-title" class="tile-title"><span class="status-dot {{ 'is-cached' if degraded else 'is-live' }}" aria-hidden="true"></span>{{ 'Running on a cached copy' if degraded else 'This site is online' }}</h2>
-  <p>Self-hosted on an AWS EC2 server with a private RDS PostgreSQL database, served over HTTPS by nginx, with a cached fallback if the database is down.</p>
-</section>
-
 {% if edu %}
 <section class="tile tile-side tile-accent" aria-labelledby="edu-title">
   <h2 id="edu-title" class="tile-title">{{ edu.school }}</h2>
-  <p>{{ edu.degree }}{% if edu.field_of_study %} · {{ majors(edu) }}{% endif %}{% if edu.end_date %} · Class of {{ edu.end_date.year }}{% endif %}</p>
+  <p>{{ edu.degree }}{% if edu.end_date %} · Class of {{ edu.end_date.year }}{% endif %}</p>
 </section>
 {% endif %}
 
@@ -51,35 +47,35 @@
     {% if edu and edu.end_date and edu.end_date > today() %}
       <li>{{ 'Final year at ' if (edu.end_date - today()).days < 366 else 'Studying at ' }}{{ edu.school }}, graduating {{ edu.end_date.strftime('%B %Y') }}</li>
     {% endif %}
-    {% if experience %}{% set latest = experience[0] %}
-      <li>Most recently: {{ latest.role }} at {{ latest.company }}{% if latest.end_date %}, {{ latest.start_date.strftime('%b') if latest.start_date else '' }}–{{ latest.end_date.strftime('%b %Y') }}{% endif %}</li>
-    {% endif %}
+    {% for item in (work + leadership) if not item.end_date %}
+      <li>{{ item.role }}, {{ item.company }}</li>
+    {% endfor %}
   </ul>
 </section>
 {% endif %}
 {% if interests %}
 <section class="tile tile-side tile-sky" aria-labelledby="interests-title">
-  <h2 id="interests-title" class="tile-title">Off the clock</h2>
+  <h2 id="interests-title" class="tile-title">Interests</h2>
   <ul class="now-list">
     {% for item in interests %}<li>{{ item }}</li>{% endfor %}
   </ul>
 </section>
 {% endif %}
 
-{% if experience %}
-<section class="tile tile-full tile-band" aria-labelledby="experience-title">
-  <h2 id="experience-title" class="tile-title tile-title-lg">Experience</h2>
-  <a class="btn btn-soft" href="/resume#experience-title">Full details</a>
+{% for heading, slug, items in [('Experience', 'experience', work), ('Leadership', 'leadership', leadership)] if items %}
+<section class="tile tile-full tile-band" aria-labelledby="{{ slug }}-title">
+  <h2 id="{{ slug }}-title" class="tile-title tile-title-lg">{{ heading }}</h2>
+  <a class="btn btn-soft" href="/resume#{{ slug }}-title">Full details</a>
 </section>
-{% for item in experience %}
-<article class="tile tile-side tile-job" aria-labelledby="job-{{ loop.index }}">
+{% for item in items %}
+<article class="tile tile-side tile-job" aria-labelledby="{{ slug }}-{{ loop.index }}">
   <p class="job-dates">{{ date_range(item) }}</p>
-  <h3 id="job-{{ loop.index }}" class="tile-title">{{ item.company }}</h3>
-  <p class="job-role">{{ item.employment_type if item.employment_type and item.role.lower() in item.employment_type.lower() else item.role }}{% if item.employment_type and item.role.lower() not in item.employment_type.lower() %} · {{ item.employment_type }}{% endif %}</p>
+  <h3 id="{{ slug }}-{{ loop.index }}" class="tile-title">{{ item.company }}</h3>
+  <p class="job-role">{{ item.role }}</p>
   {% if item.description %}<p class="muted">{{ item.description.splitlines()[0] }}</p>{% endif %}
 </article>
 {% endfor %}
-{% endif %}
+{% endfor %}
 
 {{ skill_tiles(skills) }}
 
@@ -93,7 +89,6 @@
       {% if project.repo_url %}<a class="btn btn-soft" href="{{ project.repo_url }}">Source code</a>{% endif %}
     </div>
   </div>
-  {% if project.slug == 'career-platform' %}{{ site_diagram() }}{% endif %}
 </section>
 {% else %}
 <section class="tile tile-wide">

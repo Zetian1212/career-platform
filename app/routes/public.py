@@ -15,8 +15,10 @@ router = APIRouter()
 templates = Jinja2Templates(directory='app/templates')
 settings = get_settings()
 
-SKILL_GROUPS = {'finance': 'Finance', 'tool': 'Technical', 'language': 'Technical', 'library': 'Technical', 'framework': 'Technical'}
-SKILL_GROUP_ORDER = ['Finance', 'Technical']
+SKILL_GROUPS = {'finance': 'Finance', 'tool': 'Technical', 'language': 'Technical', 'library': 'Technical', 'framework': 'Technical', 'languages': 'Languages'}
+SKILL_GROUP_ORDER = ['Finance', 'Technical', 'Analytics', 'Languages']
+# Experience rows with this employment_type are shown under "Leadership" instead of "Experience".
+LEADERSHIP = 'leadership'
 
 
 def group_skills(skills) -> list[tuple[str, list]]:
@@ -28,11 +30,17 @@ def group_skills(skills) -> list[tuple[str, list]]:
     return [(label, groups[label]) for label in ranked]
 
 
+def split_experience(items) -> tuple[list, list]:
+    work = [item for item in items if (item.employment_type or '').lower() != LEADERSHIP]
+    leadership = [item for item in items if (item.employment_type or '').lower() == LEADERSHIP]
+    return work, leadership
+
+
 def email_link(links):
     return next((link for link in links if link.url.startswith('mailto:')), None)
 
 
-templates.env.globals.update(group_skills=group_skills, email_link=email_link, today=date.today, css_version=static_version('css/site.css'), js_version=static_version('js/analytics.js'), ga_measurement_id=settings.ga_measurement_id)
+templates.env.globals.update(group_skills=group_skills, split_experience=split_experience, email_link=email_link, today=date.today, css_version=static_version('css/site.css'), themes_version=static_version('css/themes.css'), js_version=static_version('js/analytics.js'), ga_measurement_id=settings.ga_measurement_id)
 
 
 @router.get('/healthz')

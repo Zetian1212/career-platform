@@ -4,6 +4,7 @@
 {% block meta %}<meta name="description" content="Resume of {{ profile.name }}: education, experience, and skills.">{% endblock %}
 {% block content %}
 {% set email = email_link(links) %}
+{% set work, leadership = split_experience(experience) %}
 <section class="tile tile-full tile-head">
   <div>
     <h1>Resume</h1>
@@ -16,17 +17,17 @@
 <section class="tile tile-full{{ ' tile-accent' if loop.first }}" aria-labelledby="edu-{{ loop.index }}">
   <h2 id="edu-{{ loop.index }}" class="tile-title">{{ item.school }}</h2>
   <p>{{ item.degree }}</p>
-  {% if item.field_of_study %}<p>{{ majors(item) }}</p>{% endif %}
+  {% if item.field_of_study and item.field_of_study.split(';')[0].strip() not in item.degree %}<p>{{ majors(item) }}</p>{% endif %}
   {% if item.honors %}<p>{{ item.honors }}</p>{% endif %}
   <p class="meta-line">{{ date_range(item) }}</p>
 </section>
 {% endfor %}
 
-{% if experience %}
-<section class="tile tile-full" aria-labelledby="experience-title">
-  <h2 id="experience-title" class="tile-title tile-title-lg">Experience</h2>
+{% for heading, slug, items in [('Experience', 'experience', work), ('Leadership', 'leadership', leadership)] if items %}
+<section class="tile tile-full" aria-labelledby="{{ slug }}-title">
+  <h2 id="{{ slug }}-title" class="tile-title tile-title-lg">{{ heading }}</h2>
   <ol class="entries">
-    {% for item in experience %}
+    {% for item in items %}
     <li>
       <h3>{{ item.role }}, {{ item.company }}</h3>
       <p class="muted">{{ date_range(item) }}{% if item.location %} · {{ item.location }}{% endif %}</p>
@@ -39,7 +40,7 @@
     {% endfor %}
   </ol>
 </section>
-{% endif %}
+{% endfor %}
 
 {{ skill_tiles(skills) }}
 

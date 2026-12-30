@@ -1,7 +1,7 @@
 {% macro skill_tiles(skills) %}
   {% for label, items in group_skills(skills) %}
   <section class="tile tile-half {{ 'tile-mint' if loop.index is odd else 'tile-sky' }}" aria-labelledby="skills-{{ loop.index }}">
-    <h2 id="skills-{{ loop.index }}" class="tile-title">{{ label }} skills</h2>
+    <h2 id="skills-{{ loop.index }}" class="tile-title">{{ label }}{{ '' if label == 'Languages' else ' skills' }}</h2>
     <ul class="chips">
       {% for skill in items %}<li>{{ skill.name }}</li>{% endfor %}
     </ul>
