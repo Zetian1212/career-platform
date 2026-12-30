@@ -262,7 +262,7 @@ function show() {
   gate.innerHTML =
     '<div class="gate-inner">' +
       '<h1 id="gate-title"></h1><p class="gate-sub"></p>' +
-      '<p class="gate-skip">Just here for the resume? <button type="button" class="btn">Skip the case</button></p>' +
+      '<p class="gate-skip">Just here for the resume? <button type="button" class="btn btn-primary">Skip the case</button></p>' +
       '<div class="gate-stage"><canvas width="320" height="200" aria-hidden="true"></canvas></div>' +
       '<div class="gate-msg" aria-live="polite"></div>' +
     '</div>';
@@ -284,7 +284,7 @@ function show() {
   cv = gate.querySelector('canvas'); ctx = cv.getContext('2d');
   root.classList.add('gate-open'); root.classList.remove('gate-pending');
   open = true; requestAnimationFrame(frame);
-  stage.querySelector('.suspect').focus();
+  stage.querySelector('.suspect').focus({ preventScroll: true });
 }
 
 document.addEventListener('keydown', e => {
