@@ -18,7 +18,7 @@
   <div class="portrait">{{ avatar_svg('Pixel-art avatar of ' ~ profile.name ~ ' in a navy blazer') | safe }}</div>
   <h1 id="profile-name">{{ profile.name }}</h1>
   <p class="player-class">Analyst · Finance + Analytics</p>
-  <p class="player-sub">{% if edu %}{{ edu.school }}{% if edu.end_date %} · Class of {{ edu.end_date.year }}{% endif %}{% endif %}{% if profile.location %} · {{ profile.location.split(',')[0] }}{% endif %}</p>
+  <p class="player-sub">{% if edu %}{{ edu.school }}{% endif %}</p>
   <dl class="stats">
     {% if edu %}<div><dt>Degrees</dt><dd>Finance + Analytics</dd></div>{% endif %}
     {% if gre %}<div><dt>GRE</dt><dd>{{ gre.split(' ')[1].replace('/', ' / ') }}</dd></div>{% endif %}
