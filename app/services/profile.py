@@ -153,3 +153,13 @@ def load_interests(snapshot_path: str | Path) -> list[str]:
     except (OSError, ValueError):
         return []
     return [str(item) for item in payload.get('interests', []) if str(item).strip()]
+
+
+def load_case_log(snapshot_path: str | Path) -> dict[str, dict]:
+    """Short home-page summaries and headline numbers per company, keyed by company name."""
+    try:
+        payload = json.loads(Path(snapshot_path).read_text(encoding='utf-8'))
+    except (OSError, ValueError):
+        return {}
+    log = payload.get('case_log', {})
+    return log if isinstance(log, dict) else {}

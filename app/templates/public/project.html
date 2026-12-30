@@ -4,30 +4,26 @@
 {% block meta %}<meta name="description" content="{{ project.summary }}">
     <meta property="og:title" content="{{ project.title }}">
     <meta property="og:description" content="{{ project.summary }}">{% endblock %}
+{% block page_class %} page-project{% endblock %}
 {% block content %}
-<article class="tile tile-wide tile-intro tile-single" aria-labelledby="project-title">
-  <div>
-    <h1 id="project-title">{{ project.title }}</h1>
-    <p class="lede">{{ project.summary }}</p>
-    {% if project.problem %}<h2 class="tile-title">Problem</h2><p class="muted">{{ project.problem }}</p>{% endif %}
-    {% if project.impact %}<h2 class="tile-title">Impact</h2><p class="muted">{{ project.impact }}</p>{% endif %}
-  </div>
-  <div class="actions">
-    {% if project.repo_url %}<a class="btn" href="{{ project.repo_url }}">Source code</a>{% endif %}
-    {% if project.url %}<a class="btn btn-soft" href="{{ project.url }}">Visit</a>{% endif %}
-    <a class="btn btn-soft" href="/portfolio">All projects</a>
+<article class="win prose" aria-labelledby="project-title">
+  <span class="tab">QUEST</span>
+  <h1 id="project-title">{{ project.title }}</h1>
+  <p class="lede">{{ project.summary }}</p>
+  {% if project.problem %}<h2>Problem</h2><p>{{ project.problem }}</p>{% endif %}
+  {% if project.impact %}<h2>Results</h2><p>{{ project.impact }}</p>{% endif %}
+  {% if project.slug == 'career-platform' %}<h2>How it runs</h2>{{ site_diagram() }}{% endif %}
+  <div class="actions win-foot">
+    {% if project.repo_url %}<a class="btn btn-primary" href="{{ project.repo_url }}">Source code</a>{% endif %}
+    {% if project.url %}<a class="btn" href="{{ project.url }}">Visit</a>{% endif %}
+    <a class="btn" href="/projects">All projects</a>
   </div>
 </article>
-<section class="tile tile-side tile-dark tile-fit" aria-labelledby="built-title">
-  <h2 id="built-title" class="tile-title">Built with</h2>
-  {% if project.technology %}<ul class="chips chips-dark">{% for tech in project.technology.split(',') %}<li>{{ tech | trim }}</li>{% endfor %}</ul>{% endif %}
+<aside class="win facts" aria-labelledby="built-title">
+  <span class="tab">LOADOUT</span>
+  <h2 id="built-title" class="win-title">Built with</h2>
+  {% if project.technology %}<ul class="chips">{% for tech in project.technology.split(',') %}<li>{{ tech | trim }}</li>{% endfor %}</ul>{% endif %}
   {% if project.role %}<p>Role: {{ project.role }}</p>{% endif %}
-  {% if project.start_date %}<p>Started {{ project.start_date.strftime('%b %Y') }}</p>{% endif %}
-</section>
-{% if project.slug == 'career-platform' %}
-<section class="tile tile-full tile-diagram" aria-labelledby="diagram-title">
-  <h2 id="diagram-title" class="tile-title">How it runs</h2>
-  {{ site_diagram() }}
-</section>
-{% endif %}
+  {% if project.start_date %}<p>{{ project.start_date.strftime('%b %Y') }}{% if project.end_date %} – {{ project.end_date.strftime('%b %Y') }}{% endif %}</p>{% endif %}
+</aside>
 {% endblock %}

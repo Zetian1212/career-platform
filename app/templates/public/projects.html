@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+{% block title %}{{ profile.name }} · Projects{% endblock %}
+{% block meta %}<meta name="description" content="Projects by {{ profile.name }}.">{% endblock %}
+{% block page_class %} page-narrow{% endblock %}
+{% block content %}
+<section class="win head-win">
+  <span class="tab">SIDE QUESTS</span>
+  <div>
+    <h1>Projects</h1>
+    <p class="lede">Independent projects, and the website you're on.</p>
+  </div>
+</section>
+{% for project in projects %}
+<section class="win quest-card" aria-labelledby="project-{{ project.slug }}">
+  <span class="tab">QUEST {{ loop.index }}</span>
+  <h2 id="project-{{ project.slug }}"><a href="/projects/{{ project.slug }}">{{ project.title }}</a></h2>
+  <p>{{ project.summary }}</p>
+  {% if project.technology %}<ul class="chips">{% for tech in project.technology.split(',') %}<li>{{ tech | trim }}</li>{% endfor %}</ul>{% endif %}
+  <div class="actions">
+    <a class="btn btn-primary" href="/projects/{{ project.slug }}">Project details</a>
+    {% if project.repo_url %}<a class="btn" href="{{ project.repo_url }}">Source code</a>{% endif %}
+  </div>
+</section>
+{% else %}
+<section class="win"><p class="soft">{{ 'Projects temporarily unavailable.' if db_unavailable else 'Projects will appear here as they are published.' }}</p></section>
+{% endfor %}
+{% endblock %}

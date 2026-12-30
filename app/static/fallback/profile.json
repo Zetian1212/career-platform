@@ -5,12 +5,12 @@
     "summary": "Finance and Information Systems & Business Analytics student at Loyola Marymount University (expected May 2029), with internships in investment banking, equity research, regulatory compliance and operations strategy.",
     "location": "Los Angeles, CA",
     "availability": null,
-    "bio": "I'm interested in both sides of a business: what the numbers say, and the systems that produce them. That's why I'm earning two degrees at LMU, in Finance and in Information Systems & Business Analytics.\nMy internships run from IPO due diligence at Guotai Junan Securities and equity research at Tiger Brokers to regulatory compliance at Guardian Regulatory Consulting and demand forecasting and expansion strategy at Jiaxing Xinchengda Fashion.\nAt LMU I'm an analyst with the Lion Cub Fund, where my team's Uber pitch won the stock pitch competition and a $5,000 investment from the LMU Endowment Fund. I went to high school in Shanghai before moving to Los Angeles for college."
+    "bio": "I grew up in Shanghai and moved to Los Angeles for college. I like figuring out why things work the way they do, whether that's a company's numbers, the systems behind them or a basketball team's rotation.\nI'm a swimmer (9th at Junior Nationals) and a lifelong Lakers fan, and every fall I play fantasy basketball, which is mostly an excuse to build spreadsheets about players.\nMy favorite way to spend an evening is a game of Avalon. I love deduction games: reading the table, working out who's bluffing and making the call before you're sure. That's why you had to catch the killer before you could get in: I wanted to share a little of that with everyone who visits. Thanks for playing."
   },
   "links": [
     {
       "label": "LinkedIn",
-      "url": "https://www.linkedin.com/in/zetian-tao-b375132b1",
+      "url": "https://www.linkedin.com/in/zetiantao",
       "category": "social"
     },
     {
@@ -68,7 +68,7 @@
       "field_of_study": "Finance; Information Systems & Business Analytics",
       "start_date": null,
       "end_date": "2029-05",
-      "honors": "GPA 3.7/4.0 \u00b7 GRE 334/340 (Q170, V164) \u00b7 Coursework: Valuation & Financial Statement Analysis, Portfolio Management"
+      "honors": "GRE 334/340 (Q170, V164) · Coursework: Valuation & Financial Statement Analysis, Portfolio Management"
     },
     {
       "school": "University of California, San Diego",
@@ -84,5 +84,33 @@
     "Swimming: 9th place at Junior Nationals.",
     "NBA basketball (Lakers).",
     "Social deduction games, especially Avalon."
-  ]
+  ],
+  "case_log": {
+    "Guardian Regulatory Consulting": {
+      "summary": "Diagnosed SFC compliance gaps for 10 clients managing US$100M and built the Python check the team adopted as its standard.",
+      "reward": "−60%",
+      "reward_label": "review time"
+    },
+    "Tiger Brokers": {
+      "summary": "DCF-backed thesis on Chalco; the only intern pitch added to the asset management watchlist.",
+      "reward": "31.6%",
+      "reward_label": "upside called"
+    },
+    "Guotai Junan Securities": {
+      "summary": "Found 4 inconsistencies in an IPO due diligence file, all corrected before filing.",
+      "reward": "4 of 4",
+      "reward_label": "fixed pre-filing"
+    },
+    "Jiaxing Xinchengda Fashion Co.": {
+      "summary": "Machine learning forecast on 5 years of orders; it now sets monthly purchasing for the top 200 SKUs.",
+      "reward": "−15%",
+      "reward_label": "forecast error"
+    },
+    "Lion Cub Fund, LMU": {
+      "summary": "Won the stock pitch competition and a $5,000 LMU Endowment Fund investment with a BUY on Uber."
+    },
+    "Chinese Students and Scholars Association, LMU": {
+      "summary": "Led 6 events for 180 attendees and founded a peer mentoring program."
+    }
+  }
 }

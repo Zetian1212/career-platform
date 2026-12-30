@@ -1,15 +1,16 @@
 from __future__ import annotations
 from datetime import date
 from fastapi import APIRouter, Depends, HTTPException, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import HTMLResponse, RedirectResponse
 from fastapi.templating import Jinja2Templates
 from sqlalchemy.exc import SQLAlchemyError
 from sqlalchemy.orm import Session
 from app.config import get_settings
 from app.db import get_db
 from app.repositories.content import ContentRepository
-from app.services.profile import education_with_fallback, get_profile_with_fallback, load_interests
+from app.services.profile import education_with_fallback, get_profile_with_fallback, load_case_log, load_interests
 from app.static_version import static_version
+from app.avatar import avatar_svg
 
 router = APIRouter()
 templates = Jinja2Templates(directory='app/templates')
@@ -36,11 +37,18 @@ def split_experience(items) -> tuple[list, list]:
     return work, leadership
 
 
+def cert_short(name: str) -> str:
+    # "Bloomberg Market Concepts (BMC)" -> "BMC"; names without an abbreviation stay whole.
+    if name.endswith(')') and '(' in name:
+        return name[name.rindex('(') + 1:-1]
+    return name
+
+
 def email_link(links):
     return next((link for link in links if link.url.startswith('mailto:')), None)
 
 
-templates.env.globals.update(group_skills=group_skills, split_experience=split_experience, email_link=email_link, today=date.today, css_version=static_version('css/site.css'), themes_version=static_version('css/themes.css'), js_version=static_version('js/analytics.js'), ga_measurement_id=settings.ga_measurement_id)
+templates.env.globals.update(group_skills=group_skills, split_experience=split_experience, email_link=email_link, avatar_svg=avatar_svg, cert_short=cert_short, today=date.today, css_version=static_version('css/site.css'), js_version=static_version('js/analytics.js'), gate_version=static_version('js/gate.js'), ga_measurement_id=settings.ga_measurement_id)
 
 
 @router.get('/healthz')
@@ -62,7 +70,7 @@ def home(request: Request, db: Session = Depends(get_db)):
     return templates.TemplateResponse(
         request,
         'public/home.html',
-        {'profile': snapshot.profile, 'links': snapshot.links, **content, 'interests': load_interests(settings.fallback_profile_path), 'degraded': degraded, 'db_unavailable': status == 503},
+        {'profile': snapshot.profile, 'links': snapshot.links, **content, 'interests': load_interests(settings.fallback_profile_path), 'case_log': load_case_log(settings.fallback_profile_path), 'degraded': degraded, 'db_unavailable': status == 503},
         status_code=status,
     )
 
@@ -88,14 +96,24 @@ def resume(request: Request, db: Session = Depends(get_db)):
 def _projects_unavailable(request: Request, snapshot, degraded: bool):
     return templates.TemplateResponse(
         request,
-        'public/portfolio.html',
+        'public/projects.html',
         {'profile': snapshot.profile, 'projects': [], 'degraded': degraded, 'db_unavailable': True},
         status_code=503,
     )
 
 
-@router.get('/portfolio', response_class=HTMLResponse)
-def portfolio(request: Request, db: Session = Depends(get_db)):
+@router.get('/portfolio', include_in_schema=False)
+def portfolio_redirect():
+    return RedirectResponse('/projects', status_code=301)
+
+
+@router.get('/portfolio/{slug}', include_in_schema=False)
+def portfolio_project_redirect(slug: str):
+    return RedirectResponse(f'/projects/{slug}', status_code=301)
+
+
+@router.get('/projects', response_class=HTMLResponse)
+def projects(request: Request, db: Session = Depends(get_db)):
     snapshot, degraded = get_profile_with_fallback(lambda: db, settings.fallback_profile_path)
     repo = ContentRepository(db)
     try:
@@ -104,12 +122,12 @@ def portfolio(request: Request, db: Session = Depends(get_db)):
         return _projects_unavailable(request, snapshot, degraded)
     return templates.TemplateResponse(
         request,
-        'public/portfolio.html',
+        'public/projects.html',
         {'profile': snapshot.profile, 'projects': projects, 'degraded': degraded},
     )
 
 
-@router.get('/portfolio/{slug}', response_class=HTMLResponse)
+@router.get('/projects/{slug}', response_class=HTMLResponse)
 def project_detail(slug: str, request: Request, db: Session = Depends(get_db)):
     snapshot, degraded = get_profile_with_fallback(lambda: db, settings.fallback_profile_path)
     repo = ContentRepository(db)

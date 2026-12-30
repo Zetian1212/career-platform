@@ -1,18 +1,19 @@
 {% extends 'base.html' %}
 {% block title %}{{ profile.name }} · Privacy{% endblock %}
 {% block meta %}<meta name="description" content="What this site collects about visitors, why, who receives it, and what you can do about it.">{% endblock %}
+{% block page_class %} page-narrow{% endblock %}
 {% block content %}
 {# Written for the planned GA4 setup (G-3XLF72EHQC). Publish only together with the tag,
    and only after every VERIFY item below matches the GA property settings. #}
-<article class="tile tile-full tile-intro privacy" aria-labelledby="privacy-title">
-  <div>
+<article class="win prose" aria-labelledby="privacy-title">
+  <span class="tab">PRIVACY</span>
     <h1 id="privacy-title">Privacy</h1>
     <p class="lede">This is a personal resume and portfolio site. It has no accounts, no forms and no ads. If you agree, it uses Google Analytics to count page views, how far down pages people scroll, and clicks on links that lead off the site.</p>
-    <p class="muted">Last updated December 2026.</p>
+    <p>Last updated December 2026.</p>
 
-    <h2 class="tile-title">What is collected</h2>
-    <p class="muted"><strong>Google Analytics, only if you click Accept.</strong> Until you accept, the Google Analytics script isn't loaded, nothing is sent to Google and no Google cookies are set. Once you accept, a script from Google records that the page was viewed. When you scroll to the bottom of a page (about 90% of the way down), it records that too. When you click a link that leaves this site (for example, to LinkedIn or GitHub), it records the address of that link. Google Analytics also adds its own standard events: when a visit starts, whether it's your first visit, and roughly how long the page was open. With each of these, Google also receives:</p>
-    <ul class="muted">
+    <h2>What is collected</h2>
+    <p><strong>Google Analytics, only if you click Accept.</strong> Until you accept, the Google Analytics script isn't loaded, nothing is sent to Google and no Google cookies are set. Once you accept, a script from Google records that the page was viewed. When you scroll to the bottom of a page (about 90% of the way down), it records that too. When you click a link that leaves this site (for example, to LinkedIn or GitHub), it records the address of that link. Google Analytics also adds its own standard events: when a visit starts, whether it's your first visit, and roughly how long the page was open. With each of these, Google also receives:</p>
+    <ul>
       <li>the page address and title, and the page you came from, if your browser shares it</li>
       <li>your browser, operating system, device type, screen size and language</li>
       <li>an approximate location (country, region, city) that Google works out from your IP address. Google says Google Analytics 4 does not store IP addresses.</li>
@@ -20,26 +21,26 @@
     </ul>
     {# VERIFY: Enhanced measurement in the GA web stream has only "Page views", "Scrolls" and "Outbound clicks" on.
        Site search, video engagement, file downloads and form interactions are off. #}
-    <p class="muted">It does not get your name or email address, and nothing you type, because the site has nothing to type into.</p>
-    <p class="muted"><strong>Server logs.</strong> The site runs on my own server at Amazon Web Services (AWS). Even without analytics, nginx logs each request with your IP address, the time and the page requested. I use these logs to fix problems. The server's log rotation deletes them after 14 days.</p>
+    <p>It does not get your name or email address, and nothing you type, because the site has nothing to type into.</p>
+    <p><strong>Server logs.</strong> The site runs on my own server at Amazon Web Services (AWS). Even without analytics, nginx logs each request with your IP address, the time and the page requested. I use these logs to fix problems. The server's log rotation deletes them after 14 days.</p>
     {# VERIFY: /etc/logrotate.d/nginx on the EC2 instance still says `rotate 14` (Ubuntu default), and journald retention for career-platform.service. #}
 
-    <h2 class="tile-title">Why</h2>
-    <p class="muted">I want to know which pages and projects people actually look at, whether they read to the end, and which links they follow, so I can improve the site. I don't use the data for advertising, and I don't try to work out who you are.</p>
+    <h2>Why</h2>
+    <p>I want to know which pages and projects people actually look at, whether they read to the end, and which links they follow, so I can improve the site. I don't use the data for advertising, and I don't try to work out who you are.</p>
 
-    <h2 class="tile-title">Who receives it</h2>
-    <ul class="muted">
+    <h2>Who receives it</h2>
+    <ul>
       <li><strong>Google</strong> runs Google Analytics and processes the data on its servers, which may be outside your country. Google's own use is covered by <a href="https://policies.google.com/technologies/partner-sites">How Google uses information from sites that use its services</a>.</li>
       <li><strong>Amazon Web Services</strong> hosts the server and database. The server logs stay on that server.</li>
       <li><strong>Me</strong>, Zetian Tao. I see aggregate reports in Google Analytics, such as page counts, scroll counts, countries and link clicks.</li>
     </ul>
     {# VERIFY: Google signals is off, and so are Admin > Data collection ads personalization and the Google Ads/product links.
        If any of these are on, rewrite this section to say so. #}
-    <p class="muted">I don't sell the data or share it with anyone else. Google Analytics keeps event-level data for 2 months, then deletes it.</p>
+    <p>I don't sell the data or share it with anyone else. Google Analytics keeps event-level data for 2 months, then deletes it.</p>
 
-    <h2 class="tile-title">Your choices</h2>
-    <p class="muted">The first time you visit, a banner asks whether you accept Google Analytics. Nothing is collected unless you click Accept. If you ignore the banner or click Decline, analytics stays off.</p>
-    <ul class="muted">
+    <h2>Your choices</h2>
+    <p>The first time you visit, a banner asks whether you accept Google Analytics. Nothing is collected unless you click Accept. If you ignore the banner or click Decline, analytics stays off.</p>
+    <ul>
       <li>To change your mind, use <strong>Cookie settings</strong> in the footer of any page. If you decline after accepting, the site deletes its Google Analytics cookies from your browser. Data already sent to Google stays in Google Analytics until the retention period ends.</li>
       <li>Your choice is saved in your browser's local storage under the name <code>analytics-consent</code>, not in a cookie, and isn't sent to me or to Google. If you clear site data or use a private window, the banner will ask again.</li>
       <li>The site doesn't read Do Not Track or Global Privacy Control signals. Use the banner instead.</li>
@@ -49,11 +50,10 @@
       <li>Email me at <a href="mailto:ztao@lion.lmu.edu">ztao@lion.lmu.edu</a> with questions. I can't reliably find one visitor's data in Google Analytics, because I don't know who you are, but I'll tell you what I can.</li>
     </ul>
 
-    <h2 class="tile-title">Email</h2>
-    <p class="muted">If you email me, your message goes to my Loyola Marymount University email account and stays there. I use it only to reply to you.</p>
+    <h2>Email</h2>
+    <p>If you email me, your message goes to my Loyola Marymount University email account and stays there. I use it only to reply to you.</p>
 
-    <h2 class="tile-title">Changes</h2>
-    <p class="muted">If what the site collects changes, I'll update this page and the date at the top.</p>
-  </div>
+    <h2>Changes</h2>
+    <p>If what the site collects changes, I'll update this page and the date at the top.</p>
 </article>
 {% endblock %}

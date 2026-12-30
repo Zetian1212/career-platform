@@ -1,16 +1,16 @@
 {% extends 'base.html' %}
 {% block title %}Page not found{% endblock %}
+{% block page_class %} page-narrow{% endblock %}
 {% block content %}
-<section class="tile tile-full tile-intro">
-  <div>
-    <h1>Page not found</h1>
-    <p class="lede">Nothing is published at {{ request.url.path }}. Check the address, or start from one of these pages.</p>
-  </div>
-  <div class="actions">
-    <a class="btn" href="/">Home</a>
-    <a class="btn btn-soft" href="/resume">Resume</a>
-    <a class="btn btn-soft" href="/portfolio">Portfolio</a>
-    <a class="btn btn-soft" href="/contact">Contact</a>
+<section class="win">
+  <span class="tab">404</span>
+  <h1>Page not found</h1>
+  <p class="lede">Nothing is published at {{ request.url.path }}. Check the address, or start from one of these pages.</p>
+  <div class="actions win-foot">
+    <a class="btn btn-primary" href="/">Home</a>
+    <a class="btn" href="/resume">Resume</a>
+    <a class="btn" href="/projects">Projects</a>
+    <a class="btn" href="/contact">Contact</a>
   </div>
 </section>
 {% endblock %}

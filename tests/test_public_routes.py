@@ -32,7 +32,9 @@ def test_analytics_script_defaults_to_denied():
 
 
 def test_empty_project_table_is_a_healthy_page(client):
-    for path in ['/', '/portfolio']:
+    # Projects live on the projects page only; the home page doesn't list them.
+    assert client.get('/').status_code == 200
+    for path in ['/projects']:
         response = client.get(path)
         assert response.status_code == 200
         assert 'Projects will appear here as they are published.' in response.text
@@ -50,11 +52,15 @@ def test_database_outage_keeps_profile_and_returns_503(tmp_path, monkeypatch):
     monkeypatch.setitem(os.environ, 'DATABASE_URL', f'sqlite:///{missing_dir / "down.db"}')
     # The database can't be opened at startup; the app must still start.
     with TestClient(create_app()) as client:
-        for path in ['/', '/portfolio', '/portfolio/career-platform']:
+        for path in ['/projects', '/projects/career-platform']:
             response = client.get(path)
             assert response.status_code == 503, path
             assert 'Projects temporarily unavailable.' in response.text
             assert fallback_name in response.text
+        home = client.get('/')
+        assert home.status_code == 503
+        assert 'Experience temporarily unavailable.' in home.text
+        assert fallback_name in home.text
         resume = client.get('/resume')
         assert resume.status_code == 503
         assert fallback_name in resume.text
@@ -65,5 +71,14 @@ def test_database_outage_keeps_profile_and_returns_503(tmp_path, monkeypatch):
         init_db()
         response = client.get('/')
         assert response.status_code == 200
-        assert 'Projects temporarily unavailable.' not in response.text
-        assert client.get('/portfolio').status_code == 200
+        assert 'Experience temporarily unavailable.' not in response.text
+        assert client.get('/projects').status_code == 200
+
+
+def test_old_portfolio_urls_redirect_to_projects(client):
+    response = client.get('/portfolio', follow_redirects=False)
+    assert response.status_code == 301
+    assert response.headers['location'] == '/projects'
+    response = client.get('/portfolio/some-project', follow_redirects=False)
+    assert response.status_code == 301
+    assert response.headers['location'] == '/projects/some-project'

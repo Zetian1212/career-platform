@@ -22,7 +22,7 @@ UPDATE education SET
   field_of_study = 'Finance; Information Systems & Business Analytics',
   start_date = NULL,
   end_date = '2029-05-31',
-  honors = 'GPA 3.7/4.0 · GRE 334/340 (Q170, V164) · Coursework: Valuation & Financial Statement Analysis, Portfolio Management'
+  honors = 'GRE 334/340 (Q170, V164) · Coursework: Valuation & Financial Statement Analysis, Portfolio Management'
 WHERE id = 1;
 
 UPDATE education SET state = 'draft' WHERE id = 2;  -- Shanghai American School (not on the resume)

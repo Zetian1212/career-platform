@@ -1,107 +1,78 @@
 {% extends 'base.html' %}
-{% from 'public/_macros.html' import skill_tiles, majors, date_range %}
+{% from 'public/_macros.html' import check, place_year %}
 {% block title %}{{ profile.name }}{% if profile.headline %} · {{ profile.headline }}{% endif %}{% endblock %}
 {% block meta %}<meta name="description" content="{{ profile.summary }}">
     <meta property="og:title" content="{{ profile.name }}">
     <meta property="og:description" content="{{ profile.summary }}">
     <meta property="og:type" content="profile">{% endblock %}
+{% block page_class %} page-home{% endblock %}
 {% block content %}
 {% set edu = education[0] if education else None %}
+{% set also = education[1] if education | length > 1 else None %}
 {% set email = email_link(links) %}
 {% set work, leadership = split_experience(experience) %}
-<section class="tile tile-intro" aria-labelledby="profile-name">
-  <div>
-    <h1 id="profile-name">Hi, I'm {{ profile.name.split()[0] }}.</h1>
-    {% if edu and edu.field_of_study %}
-      <p class="lede">I study {{ majors(edu) }} at {{ edu.school }}{% if profile.location %} and live in {{ profile.location.split(',')[0] }}{% endif %}.</p>
+{% set gre = (edu.honors.split('·')[0] | trim) if edu and edu.honors and edu.honors.startswith('GRE') else '' %}
+{% set ns = namespace(languages=[]) %}{% for skill in skills if skill.category == 'languages' %}{% set ns.languages = ns.languages + [skill.name.split(' (')[0].replace('Mandarin ', '')] %}{% endfor %}{% set languages = ns.languages %}
+<aside class="win player" aria-labelledby="profile-name">
+  <span class="tab">PLAYER</span>
+  <div class="portrait">{{ avatar_svg('Pixel-art avatar of ' ~ profile.name ~ ' in a navy blazer') | safe }}</div>
+  <h1 id="profile-name">{{ profile.name }}</h1>
+  <p class="player-class">Analyst · Finance + Analytics</p>
+  <p class="player-sub">{% if edu %}{{ edu.school }}{% if edu.end_date %} · Class of {{ edu.end_date.year }}{% endif %}{% endif %}{% if profile.location %} · {{ profile.location.split(',')[0] }}{% endif %}</p>
+  <dl class="stats">
+    {% if edu %}<div><dt>Degrees</dt><dd>Finance + Analytics</dd></div>{% endif %}
+    {% if gre %}<div><dt>GRE</dt><dd>{{ gre.split(' ')[1].replace('/', ' / ') }}</dd></div>{% endif %}
+    {% if languages %}<div><dt>Languages</dt><dd>{{ languages | join(' · ') }}</dd></div>{% endif %}
+    {% if work %}<div><dt>Internships</dt><dd>{{ work | length }}</dd></div>{% endif %}
+    {% if also and also.start_date %}<div><dt>Also at</dt><dd>{{ 'UCSD' if 'San Diego' in also.school else also.school }}, {{ also.start_date.strftime('%b %Y') }}</dd></div>{% endif %}
+  </dl>
+  {% if email %}<div class="actions"><a class="btn btn-primary" href="{{ email.url }}">Email me</a></div>{% endif %}
+</aside>
+
+<div class="stack">
+  <section class="win about" aria-labelledby="about-title">
+    <span class="tab">ABOUT</span>
+    <h2 id="about-title">Hi, I'm {{ profile.name.split()[0] }}.</h2>
+    {% if profile.bio %}{% for paragraph in profile.bio.split('\n') if paragraph.strip() %}<p>{{ paragraph }}</p>{% endfor %}{% else %}<p>{{ profile.summary }}</p>{% endif %}
+  </section>
+
+  <section class="win" aria-labelledby="log-title">
+    <span class="tab">CASE LOG</span>
+    <h2 id="log-title" class="win-title">Experience</h2>
+    {% if work %}
+    <ol class="log">
+      {% for item in work %}{% set note = case_log.get(item.company, {}) %}
+      <li class="{{ 'has-reward' if note.reward }}">
+        {{ check() }}
+        <div>
+          <p class="log-meta">{{ place_year(item) }}</p>
+          <h3>{{ item.role }}, {{ item.company }}</h3>
+          <p>{{ note.summary or (item.description.splitlines()[0] if item.description else '') }}</p>
+        </div>
+        {% if note.reward %}<p class="reward"><b>{{ note.reward }}</b><small>{{ note.reward_label }}</small></p>{% endif %}
+      </li>
+      {% endfor %}
+    </ol>
     {% else %}
-      <p class="lede">{{ profile.headline }}{% if profile.location %}, based in {{ profile.location.split(',')[0] }}{% endif %}.</p>
+    <p class="soft">{{ 'Experience temporarily unavailable.' if db_unavailable else 'Experience will appear here soon.' }}</p>
+    {% endif %}
+    <p class="win-foot"><a class="btn" href="/resume#experience-title">Full details</a></p>
+  </section>
+
+  <div class="split">
+    <section class="win" aria-labelledby="skills-title">
+      <span class="tab">SKILLS</span>
+      <h2 id="skills-title" class="win-title">Inventory</h2>
+      <ul class="items">{% for skill in skills if skill.category != 'languages' %}<li>{{ skill.name }}</li>{% endfor %}</ul>
+    </section>
+    {% if leadership %}
+    <section class="win" aria-labelledby="guild-title">
+      <span class="tab">GUILDS</span>
+      <h2 id="guild-title" class="win-title">Activities</h2>
+      {% for item in leadership %}<div class="guild"><h3>{{ item.role }}, {{ item.company }}</h3><p>{{ case_log.get(item.company, {}).summary or (item.description.splitlines()[0] if item.description else '') }}</p></div>{% endfor %}
+      <p class="win-foot"><a class="btn" href="/resume#activities-title">Details</a></p>
+    </section>
     {% endif %}
   </div>
-  <div class="actions">
-    {% if email %}<a class="btn" href="{{ email.url }}">Email me</a>{% endif %}
-    <a class="btn btn-soft" href="/resume">View resume</a>
-    {% for link in links if not link.url.startswith('mailto:') %}
-      <a class="btn btn-soft" href="{{ link.url }}">{{ link.label }}</a>
-    {% endfor %}
-  </div>
-</section>
-
-{% if edu %}
-<section class="tile tile-side tile-accent" aria-labelledby="edu-title">
-  <h2 id="edu-title" class="tile-title">{{ edu.school }}</h2>
-  <p>{{ edu.degree }}{% if edu.end_date %} · Class of {{ edu.end_date.year }}{% endif %}</p>
-</section>
-{% endif %}
-
-{% if profile.bio %}
-<section class="tile tile-wide tile-peach tile-tall" aria-labelledby="about-title">
-  <h2 id="about-title" class="tile-title tile-title-lg">About me</h2>
-  {% for paragraph in profile.bio.split('\n') if paragraph.strip() %}<p class="about-text">{{ paragraph }}</p>{% endfor %}
-</section>
-{% endif %}
-{% if edu or experience %}
-<section class="tile tile-side tile-mint" aria-labelledby="now-title">
-  <h2 id="now-title" class="tile-title">Right now</h2>
-  <ul class="now-list">
-    {% if edu and edu.end_date and edu.end_date > today() %}
-      <li>{{ 'Final year at ' if (edu.end_date - today()).days < 366 else 'Studying at ' }}{{ edu.school }}, graduating {{ edu.end_date.strftime('%B %Y') }}</li>
-    {% endif %}
-    {% for item in (work + leadership) if not item.end_date %}
-      <li>{{ item.role }}, {{ item.company }}</li>
-    {% endfor %}
-  </ul>
-</section>
-{% endif %}
-{% if interests %}
-<section class="tile tile-side tile-sky" aria-labelledby="interests-title">
-  <h2 id="interests-title" class="tile-title">Interests</h2>
-  <ul class="now-list">
-    {% for item in interests %}<li>{{ item }}</li>{% endfor %}
-  </ul>
-</section>
-{% endif %}
-
-{% for heading, slug, items in [('Experience', 'experience', work), ('Leadership', 'leadership', leadership)] if items %}
-<section class="tile tile-full tile-band" aria-labelledby="{{ slug }}-title">
-  <h2 id="{{ slug }}-title" class="tile-title tile-title-lg">{{ heading }}</h2>
-  <a class="btn btn-soft" href="/resume#{{ slug }}-title">Full details</a>
-</section>
-{% for item in items %}
-<article class="tile tile-side tile-job" aria-labelledby="{{ slug }}-{{ loop.index }}">
-  <p class="job-dates">{{ date_range(item) }}</p>
-  <h3 id="{{ slug }}-{{ loop.index }}" class="tile-title">{{ item.company }}</h3>
-  <p class="job-role">{{ item.role }}</p>
-  {% if item.description %}<p class="muted">{{ item.description.splitlines()[0] }}</p>{% endif %}
-</article>
-{% endfor %}
-{% endfor %}
-
-{{ skill_tiles(skills) }}
-
-{% for project in projects %}
-<section class="tile tile-wide tile-project" aria-labelledby="project-{{ project.slug }}">
-  <div>
-    <h2 id="project-{{ project.slug }}" class="tile-title tile-title-lg"><a href="/portfolio/{{ project.slug }}">{{ project.title }}</a></h2>
-    <p class="muted">{{ project.summary }}</p>
-    <div class="actions">
-      <a class="btn btn-soft" href="/portfolio/{{ project.slug }}">Project details</a>
-      {% if project.repo_url %}<a class="btn btn-soft" href="{{ project.repo_url }}">Source code</a>{% endif %}
-    </div>
-  </div>
-</section>
-{% else %}
-<section class="tile tile-wide">
-  <h2 class="tile-title">Projects</h2>
-  <p class="muted">{{ 'Projects temporarily unavailable.' if db_unavailable else 'Projects will appear here as they are published.' }}</p>
-</section>
-{% endfor %}
-
-<section class="tile tile-side tile-contact" aria-labelledby="contact-title">
-  <div>
-    <h2 id="contact-title" class="tile-title">Get in touch</h2>
-    {% if email %}<p><a class="contact-email" href="{{ email.url }}">{{ email.url[7:] }}</a></p>{% endif %}
-  </div>
-  <p class="link-row">{% for link in links if not link.url.startswith('mailto:') %}<a href="{{ link.url }}">{{ link.label }}</a>{% endfor %}</p>
-</section>
+</div>
 {% endblock %}

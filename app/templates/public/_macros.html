@@ -1,11 +1,13 @@
-{% macro skill_tiles(skills) %}
+{% macro check() -%}
+<span class="check" aria-hidden="true"><svg viewBox="0 0 6 6" shape-rendering="crispEdges"><path fill="currentColor" d="M5 0h1v2H5zM4 2h1v1H4zM3 3h1v1H3zM2 4h1v1H2zM1 3h1v1H1zM0 2h1v1H0z"/></svg></span>
+{%- endmacro %}
+
+{% macro inventory(skills) %}
   {% for label, items in group_skills(skills) %}
-  <section class="tile tile-half {{ 'tile-mint' if loop.index is odd else 'tile-sky' }}" aria-labelledby="skills-{{ loop.index }}">
-    <h2 id="skills-{{ loop.index }}" class="tile-title">{{ label }}{{ '' if label == 'Languages' else ' skills' }}</h2>
-    <ul class="chips">
-      {% for skill in items %}<li>{{ skill.name }}</li>{% endfor %}
-    </ul>
-  </section>
+  <div class="group">
+    <h3>{{ label }}</h3>
+    <ul class="items">{% for skill in items %}<li>{{ skill.name }}</li>{% endfor %}</ul>
+  </div>
   {% endfor %}
 {% endmacro %}
 
@@ -19,22 +21,20 @@
   {%- endif -%}
 {%- endmacro %}
 
+{% macro place_year(item) -%}
+  {%- if item.location %}{{ item.location.split(',')[0] }} · {% endif -%}
+  {%- if item.start_date and not item.end_date %}since {{ item.start_date.year }}{% elif item.start_date %}{{ item.start_date.year }}{% endif -%}
+{%- endmacro %}
+
 {% macro majors(item) -%}
   {{ item.field_of_study.split(';') | map('trim') | join(' + ') }}
 {%- endmacro %}
 
 {% macro site_diagram() %}
 <svg class="diagram" viewBox="0 0 360 260" role="img" aria-label="How this site runs: a visitor reaches nginx over HTTPS, nginx passes requests to FastAPI, FastAPI reads PostgreSQL on Amazon RDS, and a cached snapshot is served if the database fails. The web server runs on Amazon EC2.">
-  <g class="diagram-lines"><path d="M180 52v26M180 122v26M180 192v20M240 170h78v-48"/></g>
-  <rect x="90" y="12" width="180" height="40" rx="12" class="node"/>
-  <rect x="90" y="78" width="180" height="44" rx="12" class="node node-accent"/>
-  <rect x="90" y="148" width="150" height="44" rx="12" class="node node-dark"/>
-  <rect x="282" y="80" width="74" height="42" rx="12" class="node node-dashed"/>
-  <rect x="90" y="212" width="180" height="40" rx="12" class="node"/>
-  <text x="108" y="37">Visitor · HTTPS</text>
-  <text x="108" y="105" class="text-accent">nginx → FastAPI</text>
-  <text x="108" y="175" class="text-inverse">RDS PostgreSQL</text>
-  <text x="289" y="105" class="text-muted">Snapshot</text>
-  <text x="108" y="237">AWS EC2 · Ubuntu</text>
+  <g fill="none" stroke="#4a3f73" stroke-width="3"><path d="M180 52v26M180 122v26M180 192v20M240 170h78v-48"/></g>
+  <g fill="#2c2440" stroke="#f4ecd8" stroke-width="3"><rect x="90" y="12" width="180" height="40"/><rect x="90" y="78" width="180" height="44"/><rect x="90" y="148" width="150" height="44"/><rect x="90" y="212" width="180" height="40"/></g>
+  <rect x="282" y="80" width="74" height="42" fill="none" stroke="#d2c9e6" stroke-width="2" stroke-dasharray="5 4"/>
+  <g fill="#f4ecd8" font-family="Figtree, sans-serif" font-size="13" font-weight="700"><text x="108" y="37">Visitor · HTTPS</text><text x="108" y="105" fill="#ffcc4d">nginx → FastAPI</text><text x="108" y="175">RDS PostgreSQL</text><text x="289" y="105" fill="#d2c9e6">Snapshot</text><text x="108" y="237">AWS EC2 · Ubuntu</text></g>
 </svg>
 {% endmacro %}

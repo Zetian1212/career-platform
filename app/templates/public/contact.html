@@ -1,19 +1,16 @@
 {% extends 'base.html' %}
 {% block title %}{{ profile.name }} · Contact{% endblock %}
 {% block meta %}<meta name="description" content="How to reach {{ profile.name }}.">{% endblock %}
+{% block page_class %} page-narrow{% endblock %}
 {% block content %}
 {% set email = email_link(links) %}
-<section class="tile tile-wide tile-intro" aria-labelledby="contact-title">
-  <div>
-    <h1 id="contact-title">Contact</h1>
-    <p class="lede">Reach {{ profile.name }} by email, LinkedIn, or GitHub.</p>
+<section class="win" aria-labelledby="contact-title">
+  <span class="tab">CONTACT</span>
+  <h1 id="contact-title">Contact</h1>
+  <p class="lede">Email is the fastest way to reach me.</p>
+  {% if email %}<a class="contact-email" href="{{ email.url }}">{{ email.url[7:] }}</a>{% endif %}
+  <div class="contact-links">
+    {% for link in links if not link.url.startswith('mailto:') %}<a href="{{ link.url }}"><b>{{ link.label }}</b><span>{{ link.url.split('://')[-1] }}</span></a>{% endfor %}
   </div>
-  {% if email %}<p><a class="contact-email contact-email-lg" href="{{ email.url }}">{{ email.url[7:] }}</a></p>{% endif %}
 </section>
-{% for link in links if not link.url.startswith('mailto:') %}
-<section class="tile tile-side{{ ' tile-dark' if loop.first else ' tile-accent' }}" aria-labelledby="link-{{ loop.index }}">
-  <h2 id="link-{{ loop.index }}" class="tile-title">{{ link.label }}</h2>
-  <p><a href="{{ link.url }}">{{ link.url.split('://')[-1] }}</a></p>
-</section>
-{% endfor %}
 {% endblock %}

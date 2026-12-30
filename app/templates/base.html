@@ -3,24 +3,23 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>{% block title %}{{ title or 'Career Platform' }}{% endblock %}</title>
+    <title>{% block title %}{{ title or 'Zetian Tao' }}{% endblock %}</title>
     {% block meta %}{% endblock %}
+    <link rel="preload" href="/static/fonts/figtree-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/static/fonts/jersey-15-latin.woff2" as="font" type="font/woff2" crossorigin>
     <script>
-      // Pick one of three retro themes per browser session (kept while navigating, new on the next visit).
+      // First visit: hide the page until the case opens (gate.js), so it doesn't flash. Shown again if the script fails.
       (function () {
-        var themes = ['pixel-trim', 'night-shift', 'warm-arcade'], key = 'site-theme', theme;
-        try { theme = sessionStorage.getItem(key); } catch (e) {}
-        if (themes.indexOf(theme) < 0) {
-          theme = themes[Math.floor(Math.random() * themes.length)];
-          try { sessionStorage.setItem(key, theme); } catch (e) {}
+        var solved = '1';
+        try { solved = localStorage.getItem('case-closed'); } catch (e) {}
+        if (!solved) {
+          document.documentElement.classList.add('gate-pending');
+          setTimeout(function () { document.documentElement.classList.remove('gate-pending'); }, 3000);
         }
-        document.documentElement.setAttribute('data-theme', theme);
       })();
     </script>
-    <link rel="preload" href="/static/fonts/manrope-latin-wght.woff2" as="font" type="font/woff2" crossorigin>
-    <link rel="preload" href="/static/fonts/press-start-2p-latin.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/static/css/site.css?v={{ css_version }}">
-    <link rel="stylesheet" href="/static/css/themes.css?v={{ themes_version }}">
+    <script defer src="/static/js/gate.js?v={{ gate_version }}"></script>
     {% if ga_measurement_id %}<script defer src="/static/js/analytics.js?v={{ js_version }}" data-ga-id="{{ ga_measurement_id }}"></script>{% endif %}
   </head>
   <body>
@@ -29,22 +28,24 @@
       <div class="degraded-banner" role="status">Cached profile is showing while the database is unavailable.</div>
     {% endif %}
     <header class="site-header">
-      <a class="site-name" href="/">{{ profile.name if profile else 'Career Platform' }}</a>
+      <a class="site-name" href="/">{{ profile.name if profile else 'Zetian Tao' }}</a>
       <nav aria-label="Primary navigation" class="nav">
         {% set section = request.url.path.split('/')[1] if request else '' %}
+        <a href="/"{% if section == '' %} aria-current="page"{% endif %}>Home</a>
         <a href="/resume"{% if section == 'resume' %} aria-current="page"{% endif %}>Resume</a>
-        <a href="/portfolio"{% if section == 'portfolio' %} aria-current="page"{% endif %}>Portfolio</a>
+        <a href="/projects"{% if section == 'projects' %} aria-current="page"{% endif %}>Projects</a>
         <a href="/contact"{% if section == 'contact' %} aria-current="page"{% endif %}>Contact</a>
       </nav>
     </header>
-    <main id="main-content" class="grid">
+    <main id="main-content" class="page{% block page_class %}{% endblock %}">
     {% block content %}{% endblock %}
     </main>
     <footer class="site-footer">
-      <p>© {{ today().year }} {{ profile.name if profile else 'Zetian Tao' }} · Built and self-hosted on AWS · <a href="/privacy">Privacy</a>{% if ga_measurement_id %} · <button type="button" class="link-button" id="consent-settings" hidden>Cookie settings</button>{% endif %}</p>
+      <p>© {{ today().year }} {{ profile.name if profile else 'Zetian Tao' }} · Built and self-hosted on AWS · <a href="/privacy">Privacy</a> · <button type="button" class="link-button" id="replay-case" hidden>Play the case again</button>{% if ga_measurement_id %} · <button type="button" class="link-button" id="consent-settings" hidden>Cookie settings</button>{% endif %}</p>
     </footer>
     {% if ga_measurement_id %}
-    <section class="consent-banner" id="consent-banner" aria-label="Analytics consent" hidden>
+    <section class="consent-banner win" id="consent-banner" aria-label="Analytics consent" hidden>
+      <span class="tab">COOKIES</span>
       <p>This site uses Google Analytics to count page views, scrolling and clicks on links that leave the site. Nothing is sent to Google unless you accept. <a href="/privacy">Privacy</a></p>
       <div class="consent-actions">
         <button type="button" data-consent="accept">Accept</button>
