@@ -262,9 +262,9 @@ function show() {
   gate.innerHTML =
     '<div class="gate-inner">' +
       '<h1 id="gate-title"></h1><p class="gate-sub"></p>' +
+      '<p class="gate-skip">Just here for the resume? <button type="button" class="btn">Skip the case</button></p>' +
       '<div class="gate-stage"><canvas width="320" height="200" aria-hidden="true"></canvas></div>' +
       '<div class="gate-msg" aria-live="polite"></div>' +
-      '<p class="gate-skip">Just here for the resume? <button type="button" class="link-button">Skip the case</button></p>' +
     '</div>';
   gate.querySelector('h1').textContent = scene.title;
   gate.querySelector('.gate-sub').textContent = scene.sub;
